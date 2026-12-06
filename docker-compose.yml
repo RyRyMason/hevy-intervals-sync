@@ -1,0 +1,24 @@
+services:
+  hevy-intervals-sync:
+    image: ghcr.io/ryrymason/hevy-intervals-sync:latest
+    # To build from source instead, comment out "image" and uncomment:
+    # build: .
+    container_name: hevy-intervals-sync
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - hevy-intervals-data:/data
+    # Outbound HTTPS to Hevy and Intervals.icu only: no ports are published.
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+volumes:
+  hevy-intervals-data:
