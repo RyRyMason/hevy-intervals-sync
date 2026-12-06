@@ -19,6 +19,8 @@ services:
       options:
         max-size: "5m"
         max-file: "3"
+    labels:
+      net.unraid.docker.icon: "https://raw.githubusercontent.com/RyRyMason/hevy-intervals-sync/main/assets/icon.png"
 
 volumes:
   hevy-intervals-data:

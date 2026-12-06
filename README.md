@@ -1,3 +1,5 @@
+<img src="assets/icon.png" alt="" width="96" align="right">
+
 # hevy-intervals-sync
 
 [![CI](https://github.com/RyRyMason/hevy-intervals-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/RyRyMason/hevy-intervals-sync/actions/workflows/ci.yml)
@@ -118,6 +120,7 @@ Docker → Add Container:
 |---|---|
 | Name | `hevy-intervals-sync` |
 | Repository | `ghcr.io/ryrymason/hevy-intervals-sync:latest` |
+| Icon URL | `https://raw.githubusercontent.com/RyRyMason/hevy-intervals-sync/main/assets/icon.png` |
 | Network Type | Bridge (no ports needed) |
 | Path `/data` | `/mnt/user/appdata/hevy-intervals-sync` |
 | Variables | `PUID`=`99`, `PGID`=`100`, `HEVY_API_KEY`, `INTERVALS_API_KEY` (password-masked), `SYNC_SINCE`, optionally `DRY_RUN`=`true` for the first run |
