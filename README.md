@@ -114,16 +114,21 @@ with `user: "UID:GID"` instead; the folder then has to be writable by that user 
 
 ### Unraid
 
-Docker → Add Container:
+The repo includes an Unraid template that fills in the whole Add Container form
+(repository, icon, `/data` path, `PUID`/`PGID`, masked API key fields). In the Unraid terminal:
 
-| Field | Value |
-|---|---|
-| Name | `hevy-intervals-sync` |
-| Repository | `ghcr.io/ryrymason/hevy-intervals-sync:latest` |
-| Icon URL | `https://raw.githubusercontent.com/RyRyMason/hevy-intervals-sync/main/assets/icon.png` |
-| Network Type | Bridge (no ports needed) |
-| Path `/data` | `/mnt/user/appdata/hevy-intervals-sync` |
-| Variables | `PUID`=`99`, `PGID`=`100`, `HEVY_API_KEY`, `INTERVALS_API_KEY` (password-masked), `SYNC_SINCE`, optionally `DRY_RUN`=`true` for the first run |
+```bash
+wget -O /boot/config/plugins/dockerMan/templates-user/my-hevy-intervals-sync.xml \
+  https://raw.githubusercontent.com/RyRyMason/hevy-intervals-sync/main/unraid/hevy-intervals-sync.xml
+```
+
+Then Docker → Add Container → Template → pick **hevy-intervals-sync** (under user
+templates), paste your two API keys, set `SYNC_SINCE` and Apply.
+
+> If you already created the container by hand, Unraid has saved your settings (API
+> keys included) under that same file name. Running the `wget` would overwrite them,
+> so just paste the icon URL into the existing container instead:
+> `https://raw.githubusercontent.com/RyRyMason/hevy-intervals-sync/main/assets/icon.png`
 
 Check the container's logs, and run `python -m hevy_intervals_sync status` from its Console.
 

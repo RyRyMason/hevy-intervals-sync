@@ -3,7 +3,8 @@ FROM python:3.13-slim
 LABEL org.opencontainers.image.title="hevy-intervals-sync" \
       org.opencontainers.image.description="Sync Hevy strength workouts to Intervals.icu" \
       org.opencontainers.image.source="https://github.com/RyRyMason/hevy-intervals-sync" \
-      org.opencontainers.image.licenses="MIT"
+      org.opencontainers.image.licenses="MIT" \
+      net.unraid.docker.icon="https://raw.githubusercontent.com/RyRyMason/hevy-intervals-sync/main/assets/icon.png"
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

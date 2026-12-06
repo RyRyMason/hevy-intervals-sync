@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>hevy-intervals-sync</Name>
+  <Repository>ghcr.io/ryrymason/hevy-intervals-sync:latest</Repository>
+  <Registry>https://github.com/RyRyMason/hevy-intervals-sync/pkgs/container/hevy-intervals-sync</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/RyRyMason/hevy-intervals-sync/issues</Support>
+  <Project>https://github.com/RyRyMason/hevy-intervals-sync</Project>
+  <Overview>Copies finished Hevy strength workouts to Intervals.icu as WeightTraining activities, with every exercise and set in the description, working volume and RPE. Polls Hevy every 15 minutes and only makes outbound calls: no ports, webhook or public URL needed. Set DRY_RUN to true for the first start to see what would be sent in the logs.</Overview>
+  <Category>Tools: Other:</Category>
+  <WebUI/>
+  <TemplateURL>https://raw.githubusercontent.com/RyRyMason/hevy-intervals-sync/main/unraid/hevy-intervals-sync.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/RyRyMason/hevy-intervals-sync/main/assets/icon.png</Icon>
+  <ExtraParams>--read-only --tmpfs /tmp --security-opt no-new-privileges</ExtraParams>
+  <PostArgs/>
+  <CPUset/>
+  <DateInstalled/>
+  <DonateText/>
+  <DonateLink/>
+  <Requires>A Hevy Pro subscription (for API access) and an Intervals.icu account.</Requires>
+  <Config Name="Data" Target="/data" Default="/mnt/user/appdata/hevy-intervals-sync" Mode="rw" Description="Sync state (a small SQLite database)." Type="Path" Display="advanced" Required="true" Mask="false">/mnt/user/appdata/hevy-intervals-sync</Config>
+  <Config Name="Hevy API key" Target="HEVY_API_KEY" Default="" Mode="" Description="Hevy app: Settings &gt; Developer (needs Hevy Pro)." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Intervals.icu API key" Target="INTERVALS_API_KEY" Default="" Mode="" Description="Intervals.icu: Settings &gt; Developer Settings." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Intervals.icu athlete ID" Target="INTERVALS_ATHLETE_ID" Default="0" Mode="" Description="0 means the owner of the API key." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="Sync since" Target="SYNC_SINCE" Default="" Mode="" Description="Only sync workouts on or after this date (YYYY-MM-DD). Recommended, so older Hevy history isn't copied." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Dry run" Target="DRY_RUN" Default="false" Mode="" Description="true = log what would be sent, send nothing. Useful for the first start." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="Poll minutes" Target="POLL_MINUTES" Default="15" Mode="" Description="How often to check Hevy (minimum 5)." Type="Variable" Display="advanced" Required="false" Mask="false">15</Config>
+  <Config Name="Send RPE" Target="SEND_RPE" Default="true" Mode="" Description="Send the mean working-set RPE as the activity RPE." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User the container runs as (Unraid: 99)." Type="Variable" Display="advanced" Required="false" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group the container runs as (Unraid: 100)." Type="Variable" Display="advanced" Required="false" Mask="false">100</Config>
+</Container>
