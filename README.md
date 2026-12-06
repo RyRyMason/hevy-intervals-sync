@@ -93,16 +93,36 @@ docker run -d --name hevy-intervals-sync --restart unless-stopped \
   ghcr.io/ryrymason/hevy-intervals-sync:latest
 ```
 
-### Using a host folder instead of a named volume
+### User and permissions (`PUID` / `PGID`)
 
-The container runs as UID/GID `1000`. If you mount a host folder, make it writable
-for that user, or run as your own user:
+Like most self-hosted images, the container starts as root only to hand `/data` to
+`PUID:PGID` (default `1000:1000`), then drops to that user. So a host folder works
+without any manual `chown`:
 
 ```yaml
-    user: "1000:1000"        # Unraid: "99:100"; Synology: your user's UID:GID
+    environment:
+      PUID: 1000      # Unraid: 99
+      PGID: 1000      # Unraid: 100
     volumes:
       - ./data:/data
 ```
+
+Find your IDs with `id` on the host. If you'd rather it never runs as root, start it
+with `user: "UID:GID"` instead; the folder then has to be writable by that user already.
+
+### Unraid
+
+Docker → Add Container:
+
+| Field | Value |
+|---|---|
+| Name | `hevy-intervals-sync` |
+| Repository | `ghcr.io/ryrymason/hevy-intervals-sync:latest` |
+| Network Type | Bridge (no ports needed) |
+| Path `/data` | `/mnt/user/appdata/hevy-intervals-sync` |
+| Variables | `PUID`=`99`, `PGID`=`100`, `HEVY_API_KEY`, `INTERVALS_API_KEY` (password-masked), `SYNC_SINCE`, optionally `DRY_RUN`=`true` for the first run |
+
+Check the container's logs, and run `python -m hevy_intervals_sync status` from its Console.
 
 ## Commands
 
@@ -125,6 +145,7 @@ while the service is running. `--force` re-sends workouts even if they haven't c
 | `HEVY_API_KEY` | – | Required |
 | `INTERVALS_API_KEY` | – | Required |
 | `INTERVALS_ATHLETE_ID` | `0` | `0` = owner of the API key |
+| `PUID` / `PGID` | `1000` | User and group the container runs as and that owns `/data` |
 | `SYNC_SINCE` | none | Ignore workouts before this date (`YYYY-MM-DD`) |
 | `POLL_MINUTES` | `15` | Minimum 5 |
 | `RECENT_PAGES` | `1` | Pages of 10 recent workouts checked each poll |

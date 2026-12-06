@@ -33,6 +33,16 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Smoke test (PUID/PGID ownership)
+        run: |
+          docker buildx build --load -t smoke .
+          mkdir ci-data
+          docker run --rm -e PUID=99 -e PGID=100 -e HEVY_API_KEY=x -e INTERVALS_API_KEY=y \
+            -e HEVY_BASE_URL=http://127.0.0.1:9 -e INTERVALS_BASE_URL=http://127.0.0.1:9 \
+            -v "$PWD/ci-data:/data" smoke status || true
+          stat -c '%u:%g %n' ci-data ci-data/state.db
+          test "$(stat -c '%u:%g' ci-data/state.db)" = "99:100"
+          test "$(docker run --rm smoke --version)" = "$(python3 -c 'import hevy_intervals_sync as m; print(m.__version__)')"
       - id: meta
         uses: docker/metadata-action@v5
         with:

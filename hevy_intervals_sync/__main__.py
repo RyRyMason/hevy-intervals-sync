@@ -11,18 +11,21 @@ from __future__ import annotations
 
 import argparse
 import logging
+import os
 import signal
 import sys
 import threading
 import time
 from dataclasses import replace
 from datetime import datetime, timezone
+from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from . import __version__
 from .clients import HevyClient, IntervalsClient
 from .config import Config, ConfigError
 from .http import ApiError
+from .privileges import PrivilegeError, drop_privileges
 from .state import State
 from .sync import stop_paging_before, sync_workouts
 
@@ -179,6 +182,11 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_healthcheck(Config.from_env(require_keys=False))
 
     _setup_logging()
+    try:
+        drop_privileges(Path(os.environ.get("DATA_DIR", "/data")))
+    except PrivilegeError as exc:
+        log.error("Configuration error: %s", exc)
+        return 2
     try:
         cfg = Config.from_env()
     except ConfigError as exc:
