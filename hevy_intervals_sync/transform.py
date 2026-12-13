@@ -80,6 +80,19 @@ def session_rpe(workout: dict) -> int | None:
     return max(1, min(10, round(sum(values) / len(values))))
 
 
+def session_load(workout: dict, seconds: int) -> int | None:
+    """Session-RPE training load: duration in hours x session RPE x 10.
+
+    Foster's session-RPE method (minutes x RPE), scaled so an hour at RPE 10
+    scores about 100, the same scale as an hour at threshold power. Duration is
+    the whole session, rests included, as in the original method.
+    """
+    rpe = session_rpe(workout)
+    if rpe is None or seconds <= 0:
+        return None
+    return round(seconds / 3600 * rpe * 10)
+
+
 def build_description(workout: dict) -> str:
     exercises = workout.get("exercises", [])
     sets = working_sets(workout)
@@ -110,7 +123,8 @@ def build_description(workout: dict) -> str:
     return "\n".join(lines)
 
 
-def to_activity(workout: dict, tz: str, *, send_rpe: bool = True) -> dict:
+def to_activity(workout: dict, tz: str, *, send_rpe: bool = True,
+                send_load: bool = False) -> dict:
     start = parse_ts(workout["start_time"])
     end = parse_ts(workout["end_time"]) if workout.get("end_time") else start
     seconds = max(0, int((end - start).total_seconds()))
@@ -133,6 +147,10 @@ def to_activity(workout: dict, tz: str, *, send_rpe: bool = True) -> dict:
         rpe = session_rpe(workout)
         if rpe is not None:
             activity["icu_rpe"] = rpe
+    if send_load:
+        load = session_load(workout, seconds)
+        if load is not None:
+            activity["icu_training_load"] = load
     return activity
 
 

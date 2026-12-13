@@ -50,7 +50,8 @@ def sync_workouts(
             result.skipped += 1
             continue
 
-        activity = to_activity(workout, tz, send_rpe=cfg.send_rpe)
+        activity = to_activity(workout, tz, send_rpe=cfg.send_rpe,
+                               send_load=cfg.send_load)
         digest = checksum(activity)
         if not force and state.checksum_for(wid) == digest:
             result.unchanged += 1

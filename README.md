@@ -28,6 +28,7 @@ Hevy API  ──(every 15 min)──>  hevy-intervals-sync  ──>  Intervals.i
 | Description | Every exercise and set (see below), plus workout and exercise notes |
 | `kg_lifted` | Working volume: weight × reps, warm-ups excluded |
 | RPE | Mean RPE of working sets, rounded to 1–10, if you log RPE in Hevy (`SEND_RPE=false` to turn off) |
+| Load | Optional (`SEND_LOAD=true`): session-RPE load, hours × RPE × 10, so 50 min at RPE 7 = 58. Needs RPE logged in Hevy |
 
 Example description:
 
@@ -158,8 +159,25 @@ while the service is running. `--force` re-sends workouts even if they haven't c
 | `POLL_MINUTES` | `15` | Minimum 5 |
 | `RECENT_PAGES` | `1` | Pages of 10 recent workouts checked each poll |
 | `SEND_RPE` | `true` | Send mean working-set RPE |
+| `SEND_LOAD` | `false` | Send a session-RPE training load (see below) |
 | `DRY_RUN` | `false` | Log instead of sending |
 | `TZ` | Intervals.icu profile | IANA timezone for activity start times |
+
+## Training load
+
+Hevy has no heart rate or power data, so Intervals.icu gives synced sessions no load
+and they don't show on the fitness chart. With `SEND_LOAD=true` the sync sends a load
+from Foster's session-RPE method: duration in hours × session RPE × 10. An hour at RPE 10
+scores about 100, the same scale as an hour at threshold power, so a 50-minute session at
+RPE 7 scores 58. Workouts without any RPE logged get no load.
+
+Session RPE here is the mean RPE of your working sets, a proxy for a single rating of the
+whole session. Treat gym and ride loads as comparable in size, not identical in meaning.
+
+Intervals.icu counts Weight Training at 0% towards Fitness by default. To let gym load
+show in Fatigue and Form without inflating Fitness, set Weight Training to Fitness 0%
+and Fatigue 100% in your Intervals.icu sport settings. To add load to workouts that are
+already synced, run `sync --force` (or `backfill --force` for older ones).
 
 ## Updating
 

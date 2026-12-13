@@ -7,7 +7,7 @@ from hevy_intervals_sync.config import Config, ConfigError
 from hevy_intervals_sync.state import State
 from hevy_intervals_sync.sync import sync_workouts
 from hevy_intervals_sync.transform import (
-    build_description, format_set, session_rpe, to_activity, working_volume,
+    build_description, format_set, session_load, session_rpe, to_activity, working_volume,
 )
 
 
@@ -137,3 +137,24 @@ def test_timezone_optional_and_validated(tmp_path):
     with pytest.raises(ConfigError):
         Config.from_env(dict(env, TZ="Mars/Olympus"))
     assert to_activity(WORKOUT, "America/New_York")["start_date_local"] == "2026-12-04T03:14:36"
+
+
+def test_session_load_off_by_default():
+    assert "icu_training_load" not in to_activity(WORKOUT, "Europe/London")
+
+
+def test_session_load():
+    # 38:16 at session RPE 7 -> 0.6378 h x 7 x 10 = 44.6
+    a = to_activity(WORKOUT, "Europe/London", send_load=True)
+    assert a["icu_training_load"] == 45
+    assert session_load(WORKOUT, 3600) == 70
+
+
+def test_no_load_without_rpe():
+    assert session_load(SUMMER, 3600) is None
+    assert "icu_training_load" not in to_activity(SUMMER, "Europe/London", send_load=True)
+
+
+def test_send_load_setting(tmp_path):
+    assert cfg(tmp_path).send_load is False
+    assert cfg(tmp_path, SEND_LOAD="true").send_load is True
