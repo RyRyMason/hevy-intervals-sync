@@ -29,6 +29,12 @@ class State:
         ).fetchone()
         return row[0] if row else None
 
+    def activity_id_for(self, workout_id: str) -> str | None:
+        row = self.conn.execute(
+            "SELECT icu_activity_id FROM synced WHERE hevy_workout_id = ?", (workout_id,)
+        ).fetchone()
+        return row[0] if row else None
+
     def record(self, workout_id: str, checksum: str, icu_id: str | None, start: str) -> None:
         now = datetime.now(timezone.utc).isoformat(timespec="seconds")
         with self.conn:

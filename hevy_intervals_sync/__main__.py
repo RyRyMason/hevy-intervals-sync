@@ -89,7 +89,7 @@ def cmd_status(cfg: Config) -> int:
     print(f"State:         {count} workouts synced, last sync {last or 'never'} ({cfg.db_path})")
     print(f"Settings:      SYNC_SINCE={cfg.sync_since or 'not set'}, POLL_MINUTES={cfg.poll_minutes}, "
           f"TZ={cfg.timezone or 'from Intervals.icu'}, SEND_RPE={cfg.send_rpe}, "
-          f"SEND_LOAD={cfg.send_load}, DRY_RUN={cfg.dry_run}")
+          f"SEND_LOAD={cfg.send_load}, SEND_SETS={cfg.send_sets}, DRY_RUN={cfg.dry_run}")
     return 0 if ok else 1
 
 

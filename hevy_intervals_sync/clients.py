@@ -72,3 +72,9 @@ class IntervalsClient:
         )
         body = resp.json() if resp.content else []
         return body if isinstance(body, list) else [body]
+
+    def set_strength(self, activity_id: str, strength: dict) -> None:
+        """Replace the activity's structured sets. Fields not sent are left alone."""
+        request(self.session, "Intervals.icu", "PUT",
+                f"{self.base_url}/api/v1/activity/{activity_id}",
+                json={"strength": strength})
