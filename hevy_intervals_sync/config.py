@@ -31,6 +31,7 @@ class Config:
     timezone: str | None  # None = use the Intervals.icu athlete's timezone
     send_rpe: bool
     send_load: bool
+    send_sets: bool
     dry_run: bool
     hevy_base_url: str
     intervals_base_url: str
@@ -87,6 +88,7 @@ class Config:
             timezone=tz,
             send_rpe=_bool(env.get("SEND_RPE"), True),
             send_load=_bool(env.get("SEND_LOAD"), False),
+            send_sets=_bool(env.get("SEND_SETS"), False),
             dry_run=_bool(env.get("DRY_RUN"), False),
             hevy_base_url=env.get("HEVY_BASE_URL", "https://api.hevyapp.com").rstrip("/"),
             intervals_base_url=env.get("INTERVALS_BASE_URL", "https://intervals.icu").rstrip("/"),

@@ -29,6 +29,7 @@ Hevy API  ──(every 15 min)──>  hevy-intervals-sync  ──>  Intervals.i
 | `kg_lifted` | Working volume: weight × reps, warm-ups excluded |
 | RPE | Mean RPE of working sets, rounded to 1–10, if you log RPE in Hevy (`SEND_RPE=false` to turn off) |
 | Load | Optional (`SEND_LOAD=true`): session-RPE load, hours × RPE × 10, so 50 min at RPE 7 = 58. Needs RPE logged in Hevy |
+| Sets | Optional (`SEND_SETS=true`): every set in Intervals.icu's own strength view, with a muscle map |
 
 Example description:
 
@@ -160,6 +161,7 @@ while the service is running. `--force` re-sends workouts even if they haven't c
 | `RECENT_PAGES` | `1` | Pages of 10 recent workouts checked each poll |
 | `SEND_RPE` | `true` | Send mean working-set RPE |
 | `SEND_LOAD` | `false` | Send a session-RPE training load (see below) |
+| `SEND_SETS` | `false` | Send structured sets (see below) |
 | `DRY_RUN` | `false` | Log instead of sending |
 | `TZ` | Intervals.icu profile | IANA timezone for activity start times |
 
@@ -178,6 +180,20 @@ Intervals.icu counts Weight Training at 0% towards Fitness by default. To let gy
 show in Fatigue and Form without inflating Fitness, set Weight Training to Fitness 0%
 and Fatigue 100% in your Intervals.icu sport settings. To add load to workouts that are
 already synced, run `sync --force` (or `backfill --force` for older ones).
+
+## Structured sets
+
+With `SEND_SETS=true`, each workout's sets are also written to Intervals.icu's `strength`
+field, so the activity page shows set tables and a muscle map, as its built-in Hevy
+connection does. To add sets to workouts that are already synced, just turn it on: recent
+ones are re-sent on the next poll (run `backfill` for older ones).
+
+- **Don't use Intervals.icu's built-in Hevy connection at the same time**, or you may get
+  two activities per session.
+- Custom exercises show by name, without a muscle map.
+- Weights are sent as logged. If you log one dumbbell's weight, that is what shows.
+- Intervals.icu works out Weight Lifted from the sets and may include warm-ups, so it can
+  be higher than the working volume in the description.
 
 ## Updating
 
@@ -204,4 +220,6 @@ python -m hevy_intervals_sync --help
 
 ## Licence
 
-MIT
+MIT, except `hevy_intervals_sync/exercise_map.json`, which is derived from the
+[Wavio exercise library](https://wavio.co/exercises/), built on [wger](https://wger.de)
+data, and licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
